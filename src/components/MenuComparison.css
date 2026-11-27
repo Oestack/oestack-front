@@ -180,6 +180,10 @@
 }
 
 @media (max-width: 768px) {
+  .oestack-comparison {
+    padding-bottom: 5.5rem;
+  }
+
   .oestack-comparison__table-wrap {
     border: 0;
     background: transparent;

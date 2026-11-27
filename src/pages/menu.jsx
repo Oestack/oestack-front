@@ -88,24 +88,24 @@ const digitalMenuPlans = [
 
 const digitalMenuFaqQuestions = [
   {
-    question: '¿El cliente debe descargar alguna aplicación para ver la carta?',
-    description: 'No. El menú funciona como una Web App ultra rápida. El cliente simplemente escanea el código QR de la mesa con la cámara de su celular y el menú se abre al instante en el navegador, sin necesidad de descargas ni registros previos.',
+    question: "\u00bfEl cliente debe descargar alguna aplicaci\u00f3n para ver la carta?",
+    description: "No. El men\u00fa funciona directo desde el navegador del celular. El cliente escanea el c\u00f3digo QR y accede a la carta al instante, sin descargar aplicaciones ni crear cuentas.",
   },
   {
-    question: '¿Es posible configurar el menú digital en varios idiomas (multilenguaje)?',
-    description: 'Sí. Podemos programar la carta digital para que detecte automáticamente el idioma predeterminado del teléfono del cliente (por ejemplo, Inglés o Portugués) o le permita cambiar de idioma mediante un botón visible, facilitando enormemente la atención a turistas y clientes internacionales.',
+    question: "\u00bfPuedo actualizar precios, productos o disponibilidad por mi cuenta?",
+    description: "S\u00ed. Todos los planes incluyen un panel administrativo autogestionable para editar precios, agregar o pausar productos, cambiar fotos y organizar categor\u00edas en tiempo real desde el celular o la computadora.",
   },
   {
-    question: '¿El menú digital permite recibir pedidos para Delivery o Take Away además de la atención en mesa?',
-    description: 'Sí, totalmente. El sistema se puede configurar para ofrecer tres modalidades según el caso: consumo en el local (seleccionando el número de mesa), retiro por el local (Take Away) o envío a domicilio (Delivery), solicitando en este último caso la dirección y los datos de envío correspondientes.',
+    question: "\u00bfEl men\u00fa digital permite recibir pedidos para Delivery o Take Away?",
+    description: "S\u00ed. Desde cualquier plan tus clientes pueden armar su pedido en el carrito y enviarlo ordenado por WhatsApp eligiendo entre retiro en el local (Take Away) o env\u00edo a domicilio (Delivery), junto con el medio de pago.",
   },
   {
-    question: '¿Podemos incluir fotos, alérgenos y filtros por tipo de dieta?',
-    description: 'Totalmente. Diseñamos la experiencia de usuario (UX) para destacar imágenes tentadoras de tus productos, incluir etiquetas claras (Apto Celíacos/Sin TACC, Vegano, Vegetariano) e integrar filtros de búsqueda rápida por categorías o ingredientes.',
+    question: "\u00bfPodemos incluir fotos, descripciones detalladas y promociones?",
+    description: "S\u00ed. Pod\u00e9s cargar cada producto con su foto, nombre, descripci\u00f3n y precio, organizarlo por categor\u00edas y, desde Carta Premium, sumar secciones de productos destacados, combos y promociones.",
   },
   {
-    question: '¿Qué sucede si hay mala conexión a internet o Wi-Fi en el establecimiento?',
-    description: 'Optimizamos el menú digital con tecnologías PWA (Progressive Web App) y código liviano para que cargue consumiendo un mínimo de datos móviles, incluso con señal débil o intermitente.',
+    question: "\u00bfQu\u00e9 sucede si hay mala conexi\u00f3n a internet o Wi-Fi en el establecimiento?",
+    description: "El men\u00fa est\u00e1 optimizado para ser liviano y cargar r\u00e1pido consumiendo muy pocos datos m\u00f3viles, de modo que tus clientes puedan consultar la carta y enviar su pedido incluso con se\u00f1al d\u00e9bil.",
   },
 ]
 
@@ -215,7 +215,7 @@ function MenuComparisonSection() {
         {isOpen && rows.map(([feat, basic, premium, pro]) => (
           <tr key={feat}>
             <td>{feat}</td>
-            <td data-label="Carta B\u00e1sica">{basic}</td>
+            <td data-label={"Carta B\u00e1sica"}>{basic}</td>
             <td data-label="Carta Premium">{premium}</td>
             <td data-label="Carta Pro">{pro}</td>
           </tr>

@@ -32,12 +32,13 @@ const digitalMenuBenefits = [
 
 const digitalMenuPlans = [
   {
-    title: 'Carta básica',
+    title: 'Menú básico',
     description: 'Todo lo esencial para presentar tu menú digital y recibir pedidos ordenados por WhatsApp.',
     monthlyPrice: '$16.000',
     annualPrice: '$150.000',
     annualSavings: '$42.000',
     includesTitle: 'Incluye:',
+    demoUrl: 'https://demo-basic.oestack.com/cafe-demo',
     includes: [
       'Panel administrativo autogestionable para editar productos, categorías y precios al instante.',
       'Menú digital adaptable a celulares, tablets y computadoras.',
@@ -49,13 +50,14 @@ const digitalMenuPlans = [
     ],
   },
   {
-    title: 'Carta Premium',
+    title: 'Menú Premium',
     description: 'Una carta visual, personalizada y pensada para vender más y optimizar tu operación.',
     monthlyPrice: '$26.000',
     annualPrice: '$250.000',
     annualSavings: '$62.000',
     featured: true,
     includesTitle: 'Incluye todo lo del plan básico, más:',
+    demoUrl: 'https://premium.oestack.com/aroma',
     includes: [
       'Identidad visual personalizada (colores, logo y estilo alineados a tu negocio).',
       'Secciones de productos destacados, combos y promociones para aumentar el ticket promedio.',
@@ -65,13 +67,14 @@ const digitalMenuPlans = [
     ],
   },
   {
-    title: 'Carta Pro',
+    title: 'Menú Pro',
     description: 'Herramientas avanzadas para escalar ventas, fidelizar clientes y gestionar múltiples puntos de venta.',
     monthlyPrice: '$46.000',
     annualPrice: '$390.000',
     annualSavings: '$162.000',
     badgeLabel: 'Más elegido',
-    includesTitle: 'Incluye todo lo de Carta Premium, más:',
+    includesTitle: 'Incluye todo lo del Menú Premium, más:',
+    demoUrl: 'https://menuqr.oestack.com/',
     includes: [
       'Gestión multi-sucursal con configuración independiente de horarios, catálogo y disponibilidad.',
       'Usuarios y permisos por local para delegar la administración de forma segura.',
@@ -101,7 +104,7 @@ const digitalMenuFaqQuestions = [
   },
   {
     question: "\u00bfPodemos incluir fotos, descripciones detalladas y promociones?",
-    description: "S\u00ed. Pod\u00e9s cargar cada producto con su foto, nombre, descripci\u00f3n y precio, organizarlo por categor\u00edas y, desde Carta Premium, sumar secciones de productos destacados, combos y promociones.",
+    description: "S\u00ed. Pod\u00e9s cargar cada producto con su foto, nombre, descripci\u00f3n y precio, organizarlo por categor\u00edas y, desde Menú Premium, sumar secciones de productos destacados, combos y promociones.",
   },
   {
     question: "\u00bfQu\u00e9 sucede si hay mala conexi\u00f3n a internet o Wi-Fi en el establecimiento?",
@@ -215,9 +218,9 @@ function MenuComparisonSection() {
         {isOpen && rows.map(([feat, basic, premium, pro]) => (
           <tr key={feat}>
             <td>{feat}</td>
-            <td data-label={"Carta B\u00e1sica"}>{basic}</td>
-            <td data-label="Carta Premium">{premium}</td>
-            <td data-label="Carta Pro">{pro}</td>
+            <td data-label={"Men\u00fa B\u00e1sico"}>{basic}</td>
+            <td data-label="Menú Premium">{premium}</td>
+            <td data-label="Menú Pro">{pro}</td>
           </tr>
         ))}
       </>
@@ -235,18 +238,18 @@ function MenuComparisonSection() {
             <tr>
               <th scope="col" className="col-feature">Funcionalidad</th>
               <th scope="col">
-                <span className="plan-name">{"Carta B\u00e1sica"}</span>
+                <span className="plan-name">{"Men\u00fa B\u00e1sico"}</span>
                 <span className="plan-price">$16.000 <small>ARS/mes</small></span>
                 <span className="plan-annual">{"$150.000/a\u00f1o \u00b7 Ahorr\u00e1 $42.000"}</span>
               </th>
               <th scope="col" className="is-featured">
                 <span className="plan-badge">{"M\u00e1s elegido"}</span>
-                <span className="plan-name">Carta Premium</span>
+                <span className="plan-name">Menú Premium</span>
                 <span className="plan-price">$26.000 <small>ARS/mes</small></span>
                 <span className="plan-annual">{"$250.000/a\u00f1o \u00b7 Ahorr\u00e1 $62.000"}</span>
               </th>
               <th scope="col">
-                <span className="plan-name">Carta Pro</span>
+                <span className="plan-name">Menú Pro</span>
                 <span className="plan-price">$46.000 <small>ARS/mes</small></span>
                 <span className="plan-annual">{"$390.000/a\u00f1o \u00b7 Ahorr\u00e1 $162.000"}</span>
               </th>

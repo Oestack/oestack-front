@@ -23,7 +23,6 @@ import SitiosWeb from './pages/sitios-web.jsx'
 import TiendaOnline from './pages/tienda-online.jsx'
 import SistemasAMedida from './pages/sistemas-a-medida.jsx'
 import MenuDigital from './pages/menu.jsx'
-import Invitaciones from './pages/invitaciones.jsx'
 import img1 from './assets/img1.webp'
 import img2 from './assets/img2.png'
 import img3 from './assets/img3.webp'
@@ -115,7 +114,7 @@ const servicesData = [
     title: 'Invitaciones',
     description: 'Invitaciones digitales únicas para celebrar tus momentos importantes con una experiencia hecha a tu medida.',
     image: img1,
-    href: '/invitaciones',
+    href: 'https://invitaciones.oestack.com',
     featureCards: [
       {
         title: 'Diseño Personalizado',
@@ -174,14 +173,17 @@ const processStages = [
 ]
 
 function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/invitaciones') {
+    window.location.replace('https://invitaciones.oestack.com')
+    return null
+  }
   const isNosotrosPage = window.location.pathname.replace(/\/+$/, '') === '/nosotros'
   const isSitiosWebPage = window.location.pathname.replace(/\/+$/, '') === '/sitios-web'
   const isTiendaOnlinePage = window.location.pathname.replace(/\/+$/, '') === '/tienda-online'
   const isSistemasAMedidaPage = window.location.pathname.replace(/\/+$/, '') === '/sistemas-a-medida'
   const isMenuDigitalPage = window.location.pathname.replace(/\/+$/, '') === '/menu-digital'
-  const isInvitacionesPage = window.location.pathname.replace(/\/+$/, '') === '/invitaciones'
   const isHomePage = !isNosotrosPage && !isSitiosWebPage && !isTiendaOnlinePage
-    && !isSistemasAMedidaPage && !isMenuDigitalPage && !isInvitacionesPage
+    && !isSistemasAMedidaPage && !isMenuDigitalPage
 
   // Servicios Carousel State
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -566,7 +568,7 @@ function App() {
       return
     }
     if (index === 4) {
-      window.location.assign('/invitaciones')
+      window.location.assign('https://invitaciones.oestack.com')
       return
     }
     setActiveCard(index)
@@ -632,8 +634,6 @@ function App() {
                   ? 'sistemas-a-medida'
                   : isMenuDigitalPage
                     ? 'menu-digital'
-                    : isInvitacionesPage
-                      ? 'invitaciones'
                   : 'home'
         }
       />
@@ -650,8 +650,6 @@ function App() {
           <SistemasAMedida />
         ) : isMenuDigitalPage ? (
           <MenuDigital />
-        ) : isInvitacionesPage ? (
-          <Invitaciones />
         ) : (
           <>
         <div className="hero-services-stage">
@@ -747,7 +745,7 @@ function App() {
                             : index === 3
                               ? '/menu-digital'
                               : index === 4
-                                ? '/invitaciones'
+                                ? 'https://invitaciones.oestack.com'
                                 : service.href
                     }
                     target={index === 5 ? '_blank' : undefined}

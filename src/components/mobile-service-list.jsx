@@ -43,7 +43,7 @@ function MobileServiceList({ services }) {
         id: 'invitaciones-digitales',
         title: 'Invitaciones Digitales',
         description: service.description,
-        href: '/invitaciones',
+        href: 'https://invitaciones.oestack.com',
       }]
     }
 

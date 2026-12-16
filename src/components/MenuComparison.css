@@ -1134,3 +1134,66 @@ body:has(.menu-digital-page),
     transform: scale(1);
   }
 }
+
+/* Fix contraste de títulos y descripciones en el bloque oscuro de beneficios */
+.menu-digital-page .benefits-card,
+.menu-digital-page .website-benefits-box {
+  background: #17141c !important;
+  color: #f7f5fb !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.menu-digital-page .benefits-card h2,
+.menu-digital-page .benefits-card h3,
+.menu-digital-page .benefits-card h4,
+.menu-digital-page .website-benefits-box h2,
+.menu-digital-page .website-benefits-box h3,
+.menu-digital-page .website-benefits-box h4,
+.menu-digital-page .benefit-card h2,
+.menu-digital-page .benefit-card h3,
+.menu-digital-page .benefit-card h4 {
+  color: #ffffff !important;
+}
+
+.menu-digital-page .benefits-card p,
+.menu-digital-page .benefits-card span:not(.check):not(.pill),
+.menu-digital-page .benefits-card li,
+.menu-digital-page .website-benefits-box p,
+.menu-digital-page .website-benefits-box span:not(.check):not(.pill),
+.menu-digital-page .website-benefits-box li,
+.menu-digital-page .benefit-card p {
+  color: rgba(247, 245, 251, 0.86) !important;
+}
+
+.menu-digital-page .benefits-card svg,
+.menu-digital-page .website-benefits-box svg,
+.menu-digital-page .benefit-card svg {
+  color: #e6b84c !important;
+}
+
+/* Bloque WebsiteBenefits adaptado a la paleta clara de Menú Digital */
+.menu-digital-page .website-benefits-card,
+.menu-digital-page .website-benefits-image {
+  background: var(--menu-surface) !important;
+  border: 1px solid var(--menu-border) !important;
+  color: var(--menu-text) !important;
+  box-shadow: 0 12px 30px rgba(44, 27, 63, 0.06);
+}
+
+.menu-digital-page .website-benefit-copy h2 {
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.menu-digital-page .website-benefit-copy p {
+  color: var(--menu-muted) !important;
+  font-family: var(--font-body) !important;
+  line-height: 1.55 !important;
+}
+
+.menu-digital-page .website-benefit-icon {
+  color: var(--menu-plum) !important;
+}

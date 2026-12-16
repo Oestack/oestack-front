@@ -44,6 +44,7 @@ function MobileServiceList({ services }) {
         title: 'Invitaciones Digitales',
         description: service.description,
         href: 'https://invitaciones.oestack.com',
+        external: true,
       }]
     }
 
@@ -58,7 +59,7 @@ function MobileServiceList({ services }) {
   return (
     <div className="mobile-service-list" aria-label="Listado de servicios">
       {serviceRows.map((service) => (
-        <a className="mobile-service-row" href={service.href} key={service.id}>
+        <a className="mobile-service-row" href={service.href} key={service.id} target={service.external ? '_blank' : undefined} rel={service.external ? 'noreferrer' : undefined}>
           <span className="mobile-service-row-title">{service.title}</span>
           <span className="mobile-service-row-description">{service.description}</span>
           <ArrowRight className="mobile-service-row-icon" size={20} strokeWidth={1.8} aria-hidden="true" />

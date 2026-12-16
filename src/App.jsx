@@ -568,7 +568,7 @@ function App() {
       return
     }
     if (index === 4) {
-      window.location.assign('https://invitaciones.oestack.com')
+      window.open('https://invitaciones.oestack.com', '_blank', 'noopener,noreferrer')
       return
     }
     setActiveCard(index)
@@ -748,8 +748,8 @@ function App() {
                                 ? 'https://invitaciones.oestack.com'
                                 : service.href
                     }
-                    target={index === 5 ? '_blank' : undefined}
-                    rel={index === 5 ? 'noreferrer' : undefined}
+                    target={index === 4 || index === 5 ? '_blank' : undefined}
+                    rel={index === 4 || index === 5 ? 'noreferrer' : undefined}
                   />
                 ))}
               </div>

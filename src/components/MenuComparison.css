@@ -1197,3 +1197,178 @@ body:has(.menu-digital-page),
 .menu-digital-page .website-benefit-icon {
   color: var(--menu-plum) !important;
 }
+
+/* Carrusel interactivo de 3 celulares: giro suave, selección y controles */
+.menu-carousel-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.menu-carousel-btn {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--menu-border);
+  background: var(--menu-surface);
+  color: var(--menu-plum-dark) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(44, 27, 63, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.menu-carousel-btn:hover {
+  background: var(--menu-plum);
+  border-color: var(--menu-plum);
+  color: #ffffff !important;
+  transform: scale(1.06);
+}
+
+.menu-digital-page .menu-phones-stage--interactive {
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  gap: clamp(1.25rem, 3.5vw, 2.75rem) !important;
+  flex-wrap: nowrap !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.menu-digital-page .menu-phone-item--left,
+.menu-digital-page .menu-phone-item--right {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.menu-digital-page .menu-phone-item--left:hover {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+.menu-digital-page .menu-phone-item--right:hover {
+  transform: translateY(-4px) rotate(1.5deg);
+}
+
+.menu-digital-page .menu-phone-item--center {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.menu-carousel-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.menu-carousel-dot {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--menu-border);
+  background: var(--menu-surface);
+  color: var(--menu-plum-dark) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-carousel-dot:hover {
+  background: var(--menu-tint);
+}
+
+.menu-carousel-dot.is-active {
+  background: var(--menu-plum);
+  border-color: var(--menu-plum);
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .menu-carousel-shell {
+    gap: 0.35rem;
+  }
+
+  .menu-carousel-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .menu-digital-page .menu-phones-stage--interactive {
+    gap: 0.65rem !important;
+  }
+
+  .menu-digital-page .menu-phone-item--left,
+  .menu-digital-page .menu-phone-item--right {
+    flex: 0 0 92px !important;
+    width: 92px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--center {
+    flex: 0 0 165px !important;
+    width: 165px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--left .menu-phone-device,
+  .menu-digital-page .menu-phone-item--right .menu-phone-device {
+    width: 86px !important;
+    height: 175px !important;
+    border-width: 5px !important;
+    border-radius: 20px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--center .menu-phone-device {
+    width: 158px !important;
+    height: 310px !important;
+    border-width: 6px !important;
+    border-radius: 28px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--left .menu-phone-plan-desc,
+  .menu-digital-page .menu-phone-item--right .menu-phone-plan-desc {
+    display: none;
+  }
+
+  .menu-digital-page .menu-phone-item--left .menu-phone-plan-label,
+  .menu-digital-page .menu-phone-item--right .menu-phone-plan-label {
+    font-size: 0.66rem !important;
+    letter-spacing: 0.08em !important;
+  }
+}
+
+/* Chevrons limpios sin fondo ni círculo */
+.menu-digital-page .menu-carousel-btn,
+.menu-digital-page .menu-carousel-btn:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0.35rem !important;
+  border-radius: 0 !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .menu-carousel-btn--prev:hover {
+  transform: translateX(-3px);
+  color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .menu-carousel-btn--next:hover {
+  transform: translateX(3px);
+  color: var(--menu-plum) !important;
+}

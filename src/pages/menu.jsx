@@ -1,6 +1,6 @@
-﻿import "../components/MenuComparison.css";
-import { useState } from 'react'
-import { QrCode, PanelsTopLeft, ListChecks, Palette } from 'lucide-react'
+import "../components/MenuComparison.css";
+import { useRef, useState } from 'react'
+import { QrCode, PanelsTopLeft, ListChecks, Palette, ChevronLeft, ChevronRight } from 'lucide-react'
 import menuImage from '../assets/menu.webp'
 import menuImageTwo from '../assets/menu2.webp'
 import oestackIcon from '../assets/pilas-light.png'
@@ -41,7 +41,6 @@ const menuShowcases = [
     demoUrl: 'https://demo-basic.oestack.com/cafe-demo',
     image: menuImage,
     alt: 'Vista previa de Menú básico en celular',
-    featured: false,
   },
   {
     id: 'premium',
@@ -50,7 +49,6 @@ const menuShowcases = [
     demoUrl: 'https://premium.oestack.com/aroma',
     image: menuImageTwo,
     alt: 'Vista previa de Menú Premium en celular',
-    featured: true,
   },
   {
     id: 'pro',
@@ -59,7 +57,6 @@ const menuShowcases = [
     demoUrl: 'https://menuqr.oestack.com/',
     image: menuImage,
     alt: 'Vista previa de Menú Pro en celular',
-    featured: false,
   },
 ]
 
@@ -142,7 +139,52 @@ const digitalMenuFaqQuestions = [
 function MenuDigital() {
   const [billingPeriod, setBillingPeriod] = useState('monthly')
   const [selectedRubro, setSelectedRubro] = useState('Restaurante')
+  const [activeIndex, setActiveIndex] = useState(1)
+  const dragStartXRef = useRef(null)
+  const didDragRef = useRef(false)
   const isAnnual = billingPeriod === 'annual'
+
+  const totalItems = menuShowcases.length
+  const goToIndex = (index) => {
+    const normalized = ((index % totalItems) + totalItems) % totalItems
+    setActiveIndex(normalized)
+  }
+
+  // Ordenar los 3 celulares para que el seleccionado siempre quede en el centro (índice 1)
+  const leftIndex = (activeIndex - 1 + totalItems) % totalItems
+  const centerIndex = activeIndex
+  const rightIndex = (activeIndex + 1) % totalItems
+
+  const orderedPhones = [
+    { item: menuShowcases[leftIndex], originalIndex: leftIndex, slot: 'left' },
+    { item: menuShowcases[centerIndex], originalIndex: centerIndex, slot: 'center' },
+    { item: menuShowcases[rightIndex], originalIndex: rightIndex, slot: 'right' },
+  ]
+
+  const handlePointerDown = (e) => {
+    dragStartXRef.current = e.clientX
+    didDragRef.current = false
+  }
+
+  const handlePointerMove = (e) => {
+    if (dragStartXRef.current === null) return
+    if (Math.abs(e.clientX - dragStartXRef.current) > 10) {
+      didDragRef.current = true
+    }
+  }
+
+  const handlePointerUp = (e) => {
+    if (dragStartXRef.current === null) return
+    const deltaX = e.clientX - dragStartXRef.current
+    dragStartXRef.current = null
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) {
+        goToIndex(activeIndex + 1)
+      } else {
+        goToIndex(activeIndex - 1)
+      }
+    }
+  }
 
   const plans = digitalMenuPlans.map((plan) => {
     if (!plan.monthlyPrice) return plan
@@ -194,7 +236,7 @@ function MenuDigital() {
         <span className="menu-eyebrow">CÓMO FUNCIONA</span>
         <h2 className="menu-section-heading">Mirá cómo se ve tu menú</h2>
         <p className="menu-section-copy">
-          Elegí un rubro para explorar cómo se adapta la carta en formato {selectedRubro.toLowerCase()}.
+          Seleccioná un modelo, girá el carrusel o deslizá para traerlo al centro en formato {selectedRubro.toLowerCase()}.
         </p>
 
         <div className="menu-rubro-pills" role="group" aria-label="Filtrar por rubro">
@@ -211,30 +253,82 @@ function MenuDigital() {
           ))}
         </div>
 
-        <div className="menu-phones-stage" role="region" aria-label="Vistas previas de menú digital en celular">
-          {menuShowcases.map((item) => (
-            <article
-              key={item.id}
-              className={`menu-phone-item${item.featured ? ' is-featured' : ''}`}
-            >
-              <div className="menu-phone-device">
-                <span className="menu-phone-pill-notch" aria-hidden="true" />
-                <img src={item.image} alt={item.alt} className="menu-phone-screen-img" />
-                <div className="menu-phone-hover-overlay">
-                  <a
-                    href={item.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="menu-phone-demo-btn"
-                  >
-                    Ver demo en vivo
-                  </a>
-                </div>
-              </div>
-              <h3 className="menu-phone-plan-label">{item.title}</h3>
-              <p className="menu-phone-plan-desc">{item.subtitle} · {selectedRubro}</p>
-            </article>
-          ))}
+        <div className="menu-carousel-shell">
+          <button
+            type="button"
+            className="menu-carousel-btn menu-carousel-btn--prev"
+            aria-label="Girar carrusel a la izquierda"
+            onClick={() => goToIndex(activeIndex - 1)}
+          >
+            <ChevronLeft size={28} strokeWidth={1.6} aria-hidden="true" />
+          </button>
+
+          <div
+            className="menu-phones-stage menu-phones-stage--interactive"
+            role="region"
+            aria-label="Carrusel de celulares de menú digital"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={() => {
+              dragStartXRef.current = null
+            }}
+          >
+            {orderedPhones.map(({ item, originalIndex, slot }) => {
+              const isCenter = slot === 'center'
+              return (
+                <article
+                  key={`${item.id}-${slot}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Seleccionar ${item.title}`}
+                  onClick={() => {
+                    if (didDragRef.current) return
+                    if (!isCenter) goToIndex(originalIndex)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      if (!isCenter) goToIndex(originalIndex)
+                    }
+                  }}
+                  className={`menu-phone-item menu-phone-item--${slot}${isCenter ? ' is-featured' : ' is-side'}`}
+                >
+                  <div className="menu-phone-device">
+                    <span className="menu-phone-pill-notch" aria-hidden="true" />
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="menu-phone-screen-img"
+                      draggable={false}
+                    />
+                    <div className="menu-phone-hover-overlay">
+                      <a
+                        href={item.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="menu-phone-demo-btn"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Ver demo en vivo
+                      </a>
+                    </div>
+                  </div>
+                  <h3 className="menu-phone-plan-label">{item.title}</h3>
+                  <p className="menu-phone-plan-desc">{item.subtitle} · {selectedRubro}</p>
+                </article>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="menu-carousel-btn menu-carousel-btn--next"
+            aria-label="Girar carrusel a la derecha"
+            onClick={() => goToIndex(activeIndex + 1)}
+          >
+            <ChevronRight size={28} strokeWidth={1.6} aria-hidden="true" />
+          </button>
         </div>
       </section>
 

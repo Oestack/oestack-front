@@ -1676,3 +1676,98 @@ body:has(.menu-digital-page),
   font-size: 0.98rem !important;
   line-height: 1.6 !important;
 }
+
+/* Paleta Borgoña & Marfil Editorial para Menú Digital */
+.menu-digital-page {
+  --menu-bg: #f7f4ee;
+  --menu-surface: #ffffff;
+  --menu-tint: #ede7dc;
+  --menu-plum: #5e1d34;
+  --menu-plum-dark: #2a1621;
+  --menu-gold: #9a7432;
+  --menu-text: #1e191c;
+  --menu-muted: #5c5358;
+  --menu-border: #ddd4c7;
+
+  background: var(--menu-bg) !important;
+  color: var(--menu-text) !important;
+}
+
+.menu-digital-page .menu-top-nav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: var(--menu-border) !important;
+}
+
+.menu-digital-page .menu-hero-block,
+.menu-digital-page .menu-final-cta {
+  background: linear-gradient(145deg, #f3ede2 0%, #ebe2d3 100%) !important;
+  border: 1px solid var(--menu-border) !important;
+}
+
+.menu-digital-page .menu-eyebrow {
+  background: var(--menu-surface) !important;
+  border: 1px solid var(--menu-border) !important;
+  color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .menu-benefit-icon {
+  color: var(--menu-gold) !important;
+}
+
+.menu-digital-page .oestack-comparison__table-wrap {
+  background: var(--menu-surface) !important;
+  border-color: var(--menu-border) !important;
+}
+
+.menu-digital-page .oestack-comparison__table th.is-featured,
+.menu-digital-page .oestack-comparison__table td:nth-child(3) {
+  background: rgba(237, 231, 220, 0.55) !important;
+}
+
+.menu-digital-page .oestack-comparison__table .group-row th {
+  background: var(--menu-tint) !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .oestack-comparison__table .check {
+  color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .oestack-comparison__table .pill {
+  background: var(--menu-tint) !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .oestack-comparison__table .pill.is-pro {
+  background: var(--menu-plum) !important;
+  color: #ffffff !important;
+}
+
+/* FAQ en tonos Marfil, Lino y Borgoña con alto contraste */
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital {
+  background: #ede7dc !important;
+  border: 1px solid var(--menu-border) !important;
+}
+
+.menu-digital-page .faq-item {
+  background: #ffffff !important;
+  border: 1px solid var(--menu-border) !important;
+}
+
+.menu-digital-page .faq-item.is-open {
+  border-color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .faq-question-btn:hover {
+  background: rgba(94, 29, 52, 0.05) !important;
+}
+
+.menu-digital-page .faq-answer-collapse {
+  background: #faf8f4 !important;
+  border-top: 1px solid var(--menu-border) !important;
+}
+
+.menu-digital-page .faq-answer-content {
+  color: var(--menu-text) !important;
+}

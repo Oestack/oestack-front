@@ -1372,3 +1372,307 @@ body:has(.menu-digital-page),
   transform: translateX(3px);
   color: var(--menu-plum) !important;
 }
+
+/* Estilo unificado tipo píldora (primario sólido / secundario con borde) para botones de Menú Digital */
+.menu-digital-page .menu-top-cta,
+.menu-digital-page .menu-btn-primary,
+.menu-digital-page .menu-rubro-pill.is-active,
+.menu-digital-page .menu-digital-billing-option.is-active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem !important;
+  border-radius: 999px !important;
+  background: var(--menu-plum) !important;
+  border: 1px solid var(--menu-plum) !important;
+  color: #ffffff !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-digital-page .menu-top-cta:hover,
+.menu-digital-page .menu-btn-primary:hover,
+.menu-digital-page .menu-rubro-pill.is-active:hover,
+.menu-digital-page .menu-digital-billing-option.is-active:hover {
+  background: var(--menu-plum-dark) !important;
+  border-color: var(--menu-plum-dark) !important;
+  color: #ffffff !important;
+}
+
+.menu-digital-page .menu-btn-secondary,
+.menu-digital-page .menu-rubro-pill:not(.is-active),
+.menu-digital-page .menu-digital-billing-option:not(.is-active),
+.menu-digital-page .service-demo-btn,
+.menu-digital-page .service-card a[class*="btn"],
+.menu-digital-page .service-card button:not(.group-toggle-btn),
+.menu-digital-page .plan-card a[class*="btn"],
+.menu-digital-page .plan-card button:not(.group-toggle-btn),
+.menu-digital-page .sitios-web-plan a[class*="btn"],
+.menu-digital-page .sitios-web-plan button:not(.group-toggle-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--menu-plum) !important;
+  background: var(--menu-surface) !important;
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-digital-page .menu-btn-secondary:hover,
+.menu-digital-page .menu-rubro-pill:not(.is-active):hover,
+.menu-digital-page .menu-digital-billing-option:not(.is-active):hover,
+.menu-digital-page .service-demo-btn:hover,
+.menu-digital-page .service-card a[class*="btn"]:hover,
+.menu-digital-page .service-card button:not(.group-toggle-btn):hover,
+.menu-digital-page .plan-card a[class*="btn"]:hover,
+.menu-digital-page .plan-card button:not(.group-toggle-btn):hover,
+.menu-digital-page .sitios-web-plan a[class*="btn"]:hover,
+.menu-digital-page .sitios-web-plan button:not(.group-toggle-btn):hover {
+  background: var(--menu-tint) !important;
+  border-color: var(--menu-plum-dark) !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+/* Mantener el botón de "Ver demo en vivo" sobre el overlay del celular con buen contraste */
+.menu-digital-page .menu-phone-hover-overlay .menu-phone-demo-btn {
+  padding: 0.65rem 1.35rem !important;
+  border-radius: 999px !important;
+  background: var(--menu-surface) !important;
+  border: 1px solid var(--menu-plum) !important;
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+
+.menu-digital-page .menu-phone-hover-overlay .menu-phone-demo-btn:hover {
+  background: var(--menu-plum) !important;
+  border-color: var(--menu-plum) !important;
+  color: #ffffff !important;
+}
+
+/* Diseño unificado para todas las etiquetas "Más elegido" */
+.menu-digital-page .plan-badge,
+.menu-digital-page [class*="badge"]:not(.pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.1 !important;
+  padding: 0.3rem 0.75rem !important;
+  border-radius: 999px !important;
+  background: var(--menu-plum-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--menu-plum-dark) !important;
+}
+
+/* Destacar sección de Preguntas frecuentes frente al fondo general */
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital {
+  width: 100%;
+  max-width: 1280px;
+  margin: 2.5rem auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem);
+  border-radius: 22px;
+  background: #efe9f8 !important;
+  border: 1px solid var(--menu-border) !important;
+  box-shadow: 0 12px 28px rgba(44, 27, 63, 0.05);
+  box-sizing: border-box;
+}
+
+.menu-digital-page .faq-list,
+.menu-digital-page .faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu-digital-page .faq-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(93, 63, 139, 0.25) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(44, 27, 63, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.menu-digital-page .faq-item:hover {
+  border-color: var(--menu-plum) !important;
+  box-shadow: 0 8px 20px rgba(44, 27, 63, 0.1);
+}
+
+.menu-digital-page .faq-item[open],
+.menu-digital-page .faq-item.is-open,
+.menu-digital-page .faq-item--open {
+  background: #faf7ff !important;
+  border-color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .faq-question,
+.menu-digital-page .faq-item button,
+.menu-digital-page .faq-item summary {
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+.menu-digital-page .faq-answer,
+.menu-digital-page .faq-item p {
+  color: var(--menu-muted) !important;
+  font-family: var(--font-body) !important;
+  line-height: 1.6 !important;
+}
+
+/* Destacar sección de Preguntas frecuentes frente al fondo general */
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital {
+  width: 100%;
+  max-width: 1280px;
+  margin: 2.5rem auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem);
+  border-radius: 22px;
+  background: #efe9f8 !important;
+  border: 1px solid var(--menu-border) !important;
+  box-shadow: 0 12px 28px rgba(44, 27, 63, 0.05);
+  box-sizing: border-box;
+}
+
+.menu-digital-page .faq-list,
+.menu-digital-page .faq-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu-digital-page .faq-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(93, 63, 139, 0.25) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(44, 27, 63, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.menu-digital-page .faq-item:hover {
+  border-color: var(--menu-plum) !important;
+  box-shadow: 0 8px 20px rgba(44, 27, 63, 0.1);
+}
+
+.menu-digital-page .faq-item[open],
+.menu-digital-page .faq-item.is-open,
+.menu-digital-page .faq-item--open {
+  background: #faf7ff !important;
+  border-color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .faq-question,
+.menu-digital-page .faq-item button,
+.menu-digital-page .faq-item summary {
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+.menu-digital-page .faq-answer,
+.menu-digital-page .faq-item p {
+  color: var(--menu-muted) !important;
+  font-family: var(--font-body) !important;
+  line-height: 1.6 !important;
+}
+
+/* Fix definitivo de contraste y diferenciación para Preguntas frecuentes (clases reales de faq.jsx) */
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital {
+  width: 100%;
+  max-width: 1280px;
+  margin: 2.75rem auto;
+  padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background: #ede6f7 !important;
+  border: 1px solid rgba(93, 63, 139, 0.24) !important;
+  box-shadow: 0 14px 34px rgba(44, 27, 63, 0.07);
+  box-sizing: border-box;
+}
+
+.menu-digital-page .faq-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(93, 63, 139, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 14px rgba(44, 27, 63, 0.05);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.menu-digital-page .faq-item.is-open {
+  background: #ffffff !important;
+  border-color: var(--menu-plum) !important;
+  box-shadow: 0 10px 24px rgba(44, 27, 63, 0.1);
+}
+
+.menu-digital-page .faq-question-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 1.05rem 1.25rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--menu-plum-dark) !important;
+  text-align: left !important;
+  cursor: pointer;
+}
+
+.menu-digital-page .faq-question-btn:hover {
+  background: rgba(93, 63, 139, 0.05) !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .faq-item.is-open .faq-question-btn,
+.menu-digital-page .faq-item.is-open .faq-question-text,
+.menu-digital-page .faq-item.is-open .faq-question-number {
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .faq-question-text {
+  color: var(--menu-plum-dark) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+.menu-digital-page .faq-question-number {
+  color: var(--menu-plum) !important;
+  font-weight: 700 !important;
+}
+
+.menu-digital-page .faq-answer-collapse {
+  background: #f9f6fd !important;
+  border-top: 1px solid rgba(93, 63, 139, 0.14);
+}
+
+.menu-digital-page .faq-answer-content {
+  padding: 1rem 1.25rem 1.15rem !important;
+  color: #2d2238 !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.6 !important;
+}

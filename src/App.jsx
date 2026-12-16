@@ -173,10 +173,6 @@ const processStages = [
 ]
 
 function App() {
-  if (window.location.pathname.replace(/\/+$/, '') === '/invitaciones') {
-    window.location.replace('https://invitaciones.oestack.com')
-    return null
-  }
   const isNosotrosPage = window.location.pathname.replace(/\/+$/, '') === '/nosotros'
   const isSitiosWebPage = window.location.pathname.replace(/\/+$/, '') === '/sitios-web'
   const isTiendaOnlinePage = window.location.pathname.replace(/\/+$/, '') === '/tienda-online'
@@ -203,6 +199,12 @@ function App() {
   const [whatsappFooterHeight, setWhatsappFooterHeight] = useState(0)
   const [heroAnimationKey, setHeroAnimationKey] = useState(0)
   const heroAreaRef = useRef(null)
+
+  useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/invitaciones') {
+      window.location.replace('https://invitaciones.oestack.com')
+    }
+  }, [])
   const heroHasFadedOutRef = useRef(false)
   const servicesSectionRef = useRef(null)
   const processSectionRef = useRef(null)
@@ -614,12 +616,13 @@ function App() {
   }, [])
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout${isMenuDigitalPage ? ' app-layout--menu-digital' : ''}`}>
       {/* Overlay esmerilado/blureado de fondo cuando se hace hover sobre el 3er contenedor */}
       <div
         className={`services-backdrop-blur ${isServicesHovered ? 'services-backdrop-blur--active' : ''}`}
         aria-hidden="true"
       />
+      {!isMenuDigitalPage && (
 
       <Sidebar
         onNavigateHome={handleNavigateHome}
@@ -637,9 +640,10 @@ function App() {
                   : 'home'
         }
       />
+      )}
 
       <main className="main-content" aria-label="Contenido principal">
-        {!isHomePage && <BackButton />}
+        {!isHomePage && !isMenuDigitalPage && <BackButton />}
         {isNosotrosPage ? (
           <Nosotros />
         ) : isSitiosWebPage ? (

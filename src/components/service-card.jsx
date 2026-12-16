@@ -13,6 +13,7 @@ function ServiceCard({ service }) {
     priceCurrency = 'ARS',
     priceNote,
     includesTitle = '¿Qué incluye?',
+    demoUrl,
   } = service
   const consultMessage = `Hola, quiero consultar por el plan ${title}`
   const consultHref = `https://wa.me/5491178149507?text=${encodeURIComponent(consultMessage)}`
@@ -50,6 +51,16 @@ function ServiceCard({ service }) {
           ))}
         </ul>
       </div>
+      {demoUrl && (
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="service-demo-btn"
+        >
+          Probar demo
+        </a>
+      )}
       <Button
         variant="yellow"
         href={consultHref}

@@ -1,6 +1,6 @@
 ﻿import "../components/MenuComparison.css";
 import { useState } from 'react'
-import { QrCode, PanelsTopLeft, ListChecks, Palette, ChevronLeft, ChevronRight } from 'lucide-react'
+import { QrCode, PanelsTopLeft, ListChecks, Palette } from 'lucide-react'
 import menuImage from '../assets/menu.webp'
 import menuImageTwo from '../assets/menu2.webp'
 import oestackIcon from '../assets/pilas-light.png'
@@ -41,6 +41,7 @@ const menuShowcases = [
     demoUrl: 'https://demo-basic.oestack.com/cafe-demo',
     image: menuImage,
     alt: 'Vista previa de Menú básico en celular',
+    featured: false,
   },
   {
     id: 'premium',
@@ -49,6 +50,7 @@ const menuShowcases = [
     demoUrl: 'https://premium.oestack.com/aroma',
     image: menuImageTwo,
     alt: 'Vista previa de Menú Premium en celular',
+    featured: true,
   },
   {
     id: 'pro',
@@ -57,6 +59,7 @@ const menuShowcases = [
     demoUrl: 'https://menuqr.oestack.com/',
     image: menuImage,
     alt: 'Vista previa de Menú Pro en celular',
+    featured: false,
   },
 ]
 
@@ -139,21 +142,7 @@ const digitalMenuFaqQuestions = [
 function MenuDigital() {
   const [billingPeriod, setBillingPeriod] = useState('monthly')
   const [selectedRubro, setSelectedRubro] = useState('Restaurante')
-  const [activeSlide, setActiveSlide] = useState(1)
   const isAnnual = billingPeriod === 'annual'
-
-  const handleSelectSlide = (index) => {
-    const wrapped = (index + menuShowcases.length) % menuShowcases.length
-    setActiveSlide(wrapped)
-  }
-
-  const getRelativeOffset = (index) => {
-    const total = menuShowcases.length
-    let diff = index - activeSlide
-    if (diff > total / 2) diff -= total
-    if (diff < -total / 2) diff += total
-    return diff
-  }
 
   const plans = digitalMenuPlans.map((plan) => {
     if (!plan.monthlyPrice) return plan
@@ -205,7 +194,7 @@ function MenuDigital() {
         <span className="menu-eyebrow">CÓMO FUNCIONA</span>
         <h2 className="menu-section-heading">Mirá cómo se ve tu menú</h2>
         <p className="menu-section-copy">
-          Hacé clic en un celular o usá las flechas para traerlo al frente y ver los demás detrás en formato {selectedRubro.toLowerCase()}.
+          Elegí un rubro para explorar cómo se adapta la carta en formato {selectedRubro.toLowerCase()}.
         </p>
 
         <div className="menu-rubro-pills" role="group" aria-label="Filtrar por rubro">
@@ -222,80 +211,29 @@ function MenuDigital() {
           ))}
         </div>
 
-        <div className="menu-stack-carousel" role="region" aria-label="Carrusel apilado de celulares de menú digital">
-          <button
-            type="button"
-            className="menu-stack-arrow menu-stack-arrow--prev"
-            aria-label="Modelo anterior"
-            onClick={() => handleSelectSlide(activeSlide - 1)}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-
-          <div className="menu-stack-stage">
-            {menuShowcases.map((item, index) => {
-              const offset = getRelativeOffset(index)
-              const absOffset = Math.abs(offset)
-              const isCenter = offset === 0
-
-              const cardStyle = {
-                '--stack-offset': offset,
-                '--stack-abs': absOffset,
-                zIndex: isCenter ? 10 : Math.max(1, 10 - absOffset * 3),
-              }
-
-              return (
-                <article
-                  key={item.id}
-                  style={cardStyle}
-                  onClick={() => {
-                    if (!isCenter) handleSelectSlide(index)
-                  }}
-                  className={`menu-stack-card${isCenter ? ' is-active' : ' is-backdrop'}`}
-                >
-                  <div className="menu-phone-device">
-                    <span className="menu-phone-pill-notch" aria-hidden="true" />
-                    <img src={item.image} alt={item.alt} className="menu-phone-screen-img" />
-                    <div className="menu-phone-hover-overlay">
-                      <a
-                        href={item.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="menu-phone-demo-btn"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Ver demo en vivo
-                      </a>
-                    </div>
-                  </div>
-                  <h3 className="menu-phone-plan-label">{item.title}</h3>
-                  <p className="menu-phone-plan-desc">{item.subtitle} · {selectedRubro}</p>
-                </article>
-              )
-            })}
-          </div>
-
-          <button
-            type="button"
-            className="menu-stack-arrow menu-stack-arrow--next"
-            aria-label="Modelo siguiente"
-            onClick={() => handleSelectSlide(activeSlide + 1)}
-          >
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="menu-stack-dots" role="tablist" aria-label="Seleccionar celular principal">
-          {menuShowcases.map((item, index) => (
-            <button
+        <div className="menu-phones-stage" role="region" aria-label="Vistas previas de menú digital en celular">
+          {menuShowcases.map((item) => (
+            <article
               key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={activeSlide === index}
-              aria-label={`Traer al frente ${item.title}`}
-              className={`menu-stack-dot${activeSlide === index ? ' is-active' : ''}`}
-              onClick={() => handleSelectSlide(index)}
-            />
+              className={`menu-phone-item${item.featured ? ' is-featured' : ''}`}
+            >
+              <div className="menu-phone-device">
+                <span className="menu-phone-pill-notch" aria-hidden="true" />
+                <img src={item.image} alt={item.alt} className="menu-phone-screen-img" />
+                <div className="menu-phone-hover-overlay">
+                  <a
+                    href={item.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="menu-phone-demo-btn"
+                  >
+                    Ver demo en vivo
+                  </a>
+                </div>
+              </div>
+              <h3 className="menu-phone-plan-label">{item.title}</h3>
+              <p className="menu-phone-plan-desc">{item.subtitle} · {selectedRubro}</p>
+            </article>
           ))}
         </div>
       </section>

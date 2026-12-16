@@ -1,4 +1,4 @@
-﻿.menu-digital-page {
+.menu-digital-page {
   --menu-bg: #f7f5fb;
   --menu-surface: #ffffff;
   --menu-tint: #efe9f8;
@@ -1771,3 +1771,518 @@ body:has(.menu-digital-page),
 .menu-digital-page .faq-answer-content {
   color: var(--menu-text) !important;
 }
+
+/* Eliminar sensación de doble fondo / hoja pegada sobre otro lienzo */
+.menu-digital-page,
+.menu-digital-page.sitios-web-page,
+.menu-digital-page.projects-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  background: var(--menu-bg) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Integrar hero y CTA final sin doble caja pesada */
+.menu-digital-page .menu-hero-block,
+.menu-digital-page .menu-final-cta {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--menu-tint) !important;
+  border: 1px solid rgba(94, 29, 52, 0.14) !important;
+  box-shadow: none !important;
+}
+
+/* Evitar caja gris/lino envolvente en FAQ para que no parezca un recuadro pegado */
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Ajuste de ancho, centrado y distribución de secciones en Menú Digital */
+.menu-digital-page,
+.menu-digital-page.sitios-web-page,
+.menu-digital-page.projects-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-left: clamp(1rem, 4vw, 3rem) !important;
+  padding-right: clamp(1rem, 4vw, 3rem) !important;
+  background: var(--menu-bg) !important;
+  box-sizing: border-box !important;
+}
+
+/* Centrado y alineación limpia de secciones en Menú Digital */
+.menu-digital-page,
+.menu-digital-page.sitios-web-page,
+.menu-digital-page.projects-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-left: clamp(1rem, 4vw, 3rem) !important;
+  padding-right: clamp(1rem, 4vw, 3rem) !important;
+  background: var(--menu-bg) !important;
+  box-sizing: border-box !important;
+}
+
+.menu-digital-page .menu-top-nav,
+.menu-digital-page .menu-hero-block,
+.menu-digital-page .menu-showcase-section,
+.menu-digital-page .website-benefits,
+.menu-digital-page .sitios-web-plans,
+.menu-digital-page .menu-digital-plans,
+.menu-digital-page .oestack-comparison,
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital,
+.menu-digital-page .menu-final-cta {
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.menu-digital-page .menu-digital-billing {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 2rem auto 1.5rem !important;
+  padding: 0.35rem !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  border-radius: 999px !important;
+}
+
+.menu-digital-page .sitios-web-plans,
+.menu-digital-page .sitios-web-plans.menu-digital-plans {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  justify-content: center !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  gap: 1.5rem !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 2.5rem !important;
+}
+
+.menu-digital-page .sitios-web-plans > *,
+.menu-digital-page .menu-digital-plans > * {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Sección de beneficios compacta y equilibrada */
+.menu-digital-page .website-benefits {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  gap: 1.5rem !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 2.5rem !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+}
+
+.menu-digital-page .website-benefits-card {
+  background: var(--menu-surface) !important;
+  border: 1px solid var(--menu-border) !important;
+  border-radius: 20px !important;
+  padding: 1.4rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 0.8rem !important;
+  box-shadow: 0 10px 26px rgba(42, 22, 33, 0.05) !important;
+}
+
+.menu-digital-page .website-benefit {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.9rem !important;
+  padding: 0.8rem 1rem !important;
+  border-radius: 14px !important;
+  background: #faf8f4 !important;
+  border: 1px solid rgba(221, 212, 199, 0.8) !important;
+}
+
+.menu-digital-page .website-benefit-icon {
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  margin-top: 0.15rem !important;
+  color: var(--menu-plum) !important;
+}
+
+.menu-digital-page .website-benefit-copy h2 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 0 0 0.2rem !important;
+  color: var(--menu-plum-dark) !important;
+}
+
+.menu-digital-page .website-benefit-copy p {
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  color: var(--menu-muted) !important;
+}
+
+.menu-digital-page .website-benefits-image {
+  background: var(--menu-surface) !important;
+  border: 1px solid var(--menu-border) !important;
+  border-radius: 20px !important;
+  padding: 0.85rem !important;
+  display: grid !important;
+  gap: 0.85rem !important;
+  box-shadow: 0 10px 26px rgba(42, 22, 33, 0.05) !important;
+}
+
+.menu-digital-page .website-benefits-image-slot {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  aspect-ratio: 16 / 9;
+  max-height: 215px;
+}
+
+.menu-digital-page .website-benefits-image-slot img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+@media (max-width: 960px) {
+  .menu-digital-page .sitios-web-plans,
+  .menu-digital-page .sitios-web-plans.menu-digital-plans {
+    grid-template-columns: 1fr !important;
+    max-width: 540px !important;
+    gap: 1.15rem !important;
+  }
+
+  .menu-digital-page .website-benefits {
+    grid-template-columns: 1fr !important;
+    gap: 1.15rem !important;
+  }
+
+  .menu-digital-page .website-benefits-image-slot {
+    max-height: 220px;
+  }
+}
+/* =========================================================
+   Responsive integral: Monitores PC, Notebook, Tablet, Mobile
+   ========================================================= */
+
+/* Prevenir scroll horizontal accidental en cualquier pantalla */
+.menu-digital-page {
+  overflow-x: clip;
+}
+
+/* 1. Monitores PC grandes (>= 1440px) */
+@media (min-width: 1440px) {
+  .menu-digital-page .menu-top-nav,
+  .menu-digital-page .menu-hero-block,
+  .menu-digital-page .menu-showcase-section,
+  .menu-digital-page .website-benefits,
+  .menu-digital-page .sitios-web-plans,
+  .menu-digital-page .menu-digital-plans,
+  .menu-digital-page .oestack-comparison,
+  .menu-digital-page .faq-section,
+  .menu-digital-page #preguntas-frecuentes-menu-digital,
+  .menu-digital-page .menu-final-cta {
+    max-width: 1280px !important;
+  }
+
+  .menu-digital-page .menu-hero-block {
+    padding: 3.75rem 3rem !important;
+  }
+
+  .menu-digital-page .sitios-web-title {
+    font-size: 3.25rem !important;
+  }
+}
+
+/* 2. Notebooks / Laptops (1024px - 1280px) */
+@media (max-width: 1280px) {
+  .menu-digital-page {
+    padding-left: clamp(1.25rem, 3vw, 2.25rem) !important;
+    padding-right: clamp(1.25rem, 3vw, 2.25rem) !important;
+  }
+
+  .menu-digital-page .menu-phone-item {
+    flex: 0 0 205px !important;
+    width: 205px !important;
+  }
+
+  .menu-digital-page .menu-phone-item.is-featured {
+    flex: 0 0 250px !important;
+    width: 250px !important;
+  }
+
+  .menu-digital-page .menu-phone-item .menu-phone-device {
+    width: 192px !important;
+    height: 368px !important;
+  }
+
+  .menu-digital-page .menu-phone-item.is-featured .menu-phone-device {
+    width: 238px !important;
+    height: 458px !important;
+  }
+}
+
+/* 3. Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .menu-digital-page .menu-top-nav {
+    padding: 0.75rem 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .menu-digital-page .menu-top-links {
+    gap: 1rem !important;
+  }
+
+  .menu-digital-page .sitios-web-title {
+    font-size: clamp(2.1rem, 4.5vw, 2.75rem) !important;
+  }
+
+  /* 2 columnas en beneficios -> 1 en tablet chica */
+  .menu-digital-page .website-benefits {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .menu-digital-page .website-benefits-image {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .menu-digital-page .website-benefits-image-slot {
+    max-height: 200px !important;
+  }
+
+  /* Planes en 1 columna centrada para lectura cómoda en tablet vertical */
+  .menu-digital-page .sitios-web-plans,
+  .menu-digital-page .sitios-web-plans.menu-digital-plans {
+    grid-template-columns: 1fr !important;
+    max-width: 580px !important;
+    gap: 1.25rem !important;
+  }
+
+  /* Tabla comparativa con scroll horizontal suave en pantallas medianas */
+  .menu-digital-page .oestack-comparison__table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 4. Mobile estándar (<= 767px) */
+@media (max-width: 767px) {
+  .menu-digital-page {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .menu-digital-page .menu-top-nav {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 0.65rem 0.9rem !important;
+    border-radius: 16px !important;
+  }
+
+  .menu-digital-page .menu-top-links {
+    display: none !important;
+  }
+
+  .menu-digital-page .menu-hero-block,
+  .menu-digital-page .menu-final-cta {
+    padding: 1.85rem 1.15rem !important;
+    border-radius: 18px !important;
+  }
+
+  .menu-digital-page .sitios-web-title {
+    font-size: clamp(1.75rem, 7vw, 2.2rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .menu-digital-page .menu-hero-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.65rem !important;
+  }
+
+  .menu-digital-page .menu-hero-actions a,
+  .menu-digital-page .menu-final-cta a {
+    width: 100% !important;
+    max-width: 280px !important;
+    justify-content: center !important;
+  }
+
+  .menu-digital-page .menu-rubro-pills {
+    gap: 0.45rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  .menu-digital-page .menu-rubro-pill {
+    padding: 0.5rem 0.95rem !important;
+    font-size: 0.84rem !important;
+  }
+
+  .menu-digital-page .website-benefits-card {
+    padding: 1.1rem !important;
+    gap: 0.7rem !important;
+  }
+
+  .menu-digital-page .website-benefit {
+    padding: 0.7rem 0.85rem !important;
+  }
+
+  .menu-digital-page .website-benefits-image {
+    grid-template-columns: 1fr !important;
+    padding: 0.7rem !important;
+  }
+
+  .menu-digital-page .website-benefits-image-slot {
+    max-height: 190px !important;
+  }
+
+  .menu-digital-page .oestack-comparison__table {
+    min-width: 620px;
+  }
+
+  .menu-digital-page .faq-question-btn {
+    padding: 0.9rem 1rem !important;
+    font-size: 0.94rem !important;
+  }
+
+  .menu-digital-page .faq-answer-content {
+    padding: 0.85rem 1rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* 5. Mobile chico (<= 420px) */
+@media (max-width: 420px) {
+  .menu-digital-page {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .menu-digital-page .menu-carousel-shell {
+    gap: 0.2rem !important;
+  }
+
+  .menu-digital-page .menu-phone-item--left,
+  .menu-digital-page .menu-phone-item--right {
+    flex: 0 0 74px !important;
+    width: 74px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--center {
+    flex: 0 0 148px !important;
+    width: 148px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--left .menu-phone-device,
+  .menu-digital-page .menu-phone-item--right .menu-phone-device {
+    width: 70px !important;
+    height: 142px !important;
+  }
+
+  .menu-digital-page .menu-phone-item--center .menu-phone-device {
+    width: 142px !important;
+    height: 278px !important;
+  }
+
+  .menu-digital-page .menu-digital-billing {
+    width: 100% !important;
+  }
+
+  .menu-digital-page .menu-digital-billing-option {
+    flex: 1 1 0 !important;
+    padding: 0.55rem 0.75rem !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Fix definitivo: eliminar scroll horizontal en toda la página Menú Digital */
+html,
+body,
+#root {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+.menu-digital-page,
+.menu-digital-page * {
+  box-sizing: border-box !important;
+}
+
+.menu-digital-page {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+}
+
+/* Asegurar que ninguna sección interna empuje el ancho */
+.menu-digital-page .menu-top-nav,
+.menu-digital-page .menu-hero-block,
+.menu-digital-page .menu-showcase-section,
+.menu-digital-page .menu-carousel-shell,
+.menu-digital-page .website-benefits,
+.menu-digital-page .sitios-web-plans,
+.menu-digital-page .menu-digital-plans,
+.menu-digital-page .oestack-comparison,
+.menu-digital-page .oestack-comparison__table-wrap,
+.menu-digital-page .faq-section,
+.menu-digital-page #preguntas-frecuentes-menu-digital,
+.menu-digital-page .menu-final-cta {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* El carrusel no debe desbordar la pantalla aunque los celulares laterales estén girados */
+.menu-digital-page .menu-carousel-shell {
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* La tabla scrollea DENTRO de su propio contenedor, nunca mueve toda la página */
+.menu-digital-page .oestack-comparison {
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.menu-digital-page .oestack-comparison__table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+html, body, #root { max-width: 100% !important; overflow-x: clip !important; } .menu-digital-page, .menu-digital-page * { box-sizing: border-box !important; } .menu-digital-page { width: 100% !important; max-width: 100vw !important; overflow-x: clip !important; } .menu-digital-page .menu-top-nav, .menu-digital-page .menu-hero-block, .menu-digital-page .menu-showcase-section, .menu-digital-page .menu-carousel-shell, .menu-digital-page .website-benefits, .menu-digital-page .sitios-web-plans, .menu-digital-page .menu-digital-plans, .menu-digital-page .oestack-comparison, .menu-digital-page .oestack-comparison__table-wrap, .menu-digital-page .faq-section, .menu-digital-page #preguntas-frecuentes-menu-digital, .menu-digital-page .menu-final-cta { max-width: 100% !important; min-width: 0 !important; } .menu-digital-page .menu-carousel-shell, .menu-digital-page .oestack-comparison { width: 100% !important; overflow: hidden !important; } .menu-digital-page .oestack-comparison__table-wrap { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+
+.menu-digital-page .menu-top-nav { padding: 0.55rem 1rem !important; min-height: unset !important; } .menu-digital-page .menu-hero-block, .menu-digital-page .menu-final-cta { padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1rem, 3vw, 1.75rem) !important; border-radius: 16px !important; margin-top: 1rem !important; margin-bottom: 1.25rem !important; } .menu-digital-page .sitios-web-title { font-size: clamp(1.65rem, 3.2vw, 2.35rem) !important; line-height: 1.15 !important; } .menu-digital-page .menu-section-heading { font-size: clamp(1.35rem, 2.4vw, 1.8rem) !important; margin-bottom: 0.35rem !important; } .menu-digital-page .menu-showcase-section { padding-top: 1rem !important; padding-bottom: 1.25rem !important; } .menu-digital-page .menu-phone-item { flex: 0 0 175px !important; width: 175px !important; } .menu-digital-page .menu-phone-item.is-featured { flex: 0 0 215px !important; width: 215px !important; } .menu-digital-page .menu-phone-item .menu-phone-device { width: 162px !important; height: 315px !important; border-radius: 24px !important; } .menu-digital-page .menu-phone-item.is-featured .menu-phone-device { width: 202px !important; height: 390px !important; border-radius: 28px !important; } .menu-digital-page .website-benefits { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; gap: 1rem !important; } .menu-digital-page .website-benefits-card, .menu-digital-page .website-benefits-image { padding: 1rem !important; border-radius: 16px !important; gap: 0.6rem !important; } .menu-digital-page .website-benefit { padding: 0.55rem 0.75rem !important; gap: 0.7rem !important; border-radius: 11px !important; } .menu-digital-page .website-benefit-copy h2 { font-size: 0.98rem !important; } .menu-digital-page .website-benefit-copy p { font-size: 0.82rem !important; line-height: 1.38 !important; } .menu-digital-page .website-benefits-image-slot { max-height: 165px !important; } .menu-digital-page .menu-digital-billing { margin: 1.25rem auto 1rem !important; } .menu-digital-page .sitios-web-plans, .menu-digital-page .sitios-web-plans.menu-digital-plans { gap: 1rem !important; margin-bottom: 1.5rem !important; } .menu-digital-page .service-card, .menu-digital-page .sitios-web-plan { padding: 1.15rem !important; border-radius: 16px !important; font-size: 0.9rem !important; } .menu-digital-page .oestack-comparison { margin-top: 1.25rem !important; margin-bottom: 1.5rem !important; } .menu-digital-page .oestack-comparison__table th, .menu-digital-page .oestack-comparison__table td { padding: 0.55rem 0.75rem !important; font-size: 0.84rem !important; } .menu-digital-page .faq-section, .menu-digital-page #preguntas-frecuentes-menu-digital { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; } .menu-digital-page .faq-item { border-radius: 12px !important; } .menu-digital-page .faq-question-btn { padding: 0.75rem 1rem !important; font-size: 0.9rem !important; } .menu-digital-page .faq-answer-content { padding: 0.7rem 1rem 0.85rem !important; font-size: 0.84rem !important; line-height: 1.45 !important; }
+
+.menu-digital-page .menu-top-nav, .menu-digital-page .menu-hero-block, .menu-digital-page .menu-showcase-section, .menu-digital-page .website-benefits, .menu-digital-page .sitios-web-plans, .menu-digital-page .menu-digital-plans, .menu-digital-page .oestack-comparison, .menu-digital-page .faq-section, .menu-digital-page #preguntas-frecuentes-menu-digital, .menu-digital-page .menu-final-cta { max-width: 1020px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; } .menu-digital-page .menu-hero-block, .menu-digital-page .menu-final-cta { padding: 1.25rem 1.5rem !important; border-radius: 16px !important; } .menu-digital-page .sitios-web-title { font-size: clamp(1.5rem, 2.8vw, 2.05rem) !important; } .menu-digital-page .menu-phone-item { flex: 0 0 155px !important; width: 155px !important; } .menu-digital-page .menu-phone-item.is-featured { flex: 0 0 190px !important; width: 190px !important; } .menu-digital-page .menu-phone-item .menu-phone-device { width: 145px !important; height: 280px !important; } .menu-digital-page .menu-phone-item.is-featured .menu-phone-device { width: 178px !important; height: 345px !important; } .menu-digital-page .website-benefits { gap: 0.9rem !important; } .menu-digital-page .website-benefits-card, .menu-digital-page .website-benefits-image { padding: 0.85rem !important; gap: 0.55rem !important; } .menu-digital-page .website-benefit { padding: 0.5rem 0.7rem !important; } .menu-digital-page .website-benefits-image-slot { max-height: 145px !important; } .menu-digital-page .sitios-web-plans, .menu-digital-page .sitios-web-plans.menu-digital-plans { gap: 0.9rem !important; } .menu-digital-page .service-card, .menu-digital-page .sitios-web-plan { padding: 1rem !important; font-size: 0.86rem !important; } .menu-digital-page .oestack-comparison__table th, .menu-digital-page .oestack-comparison__table td { padding: 0.5rem 0.65rem !important; font-size: 0.82rem !important; } .menu-digital-page .faq-question-btn { padding: 0.7rem 0.9rem !important; font-size: 0.88rem !important; } .menu-digital-page .faq-answer-content { padding: 0.65rem 0.9rem 0.8rem !important; font-size: 0.82rem !important; }

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { QrCode, PanelsTopLeft, ListChecks, Palette, ChevronLeft, ChevronRight } from 'lucide-react'
 import menuImage from '../assets/menu.webp'
 import menuImageTwo from '../assets/menu2.webp'
+import menuShowcaseVideo from '../assets/video.webm'
 import oestackIcon from '../assets/pilas-light.png'
 import ServiceCard from '../components/service-card.jsx'
 import WebsiteBenefits from '../components/website-benefits.jsx'
@@ -233,6 +234,7 @@ function MenuDigital() {
       </header>
 
       <section id="como-funciona-menu" className="menu-showcase-section" aria-label="Cómo funciona el menú digital">
+        <video className="menu-showcase-bg-video" autoPlay loop muted playsInline aria-hidden="true"><source src={menuShowcaseVideo} type="video/webm" /></video>
         <span className="menu-eyebrow">CÓMO FUNCIONA</span>
         <h2 className="menu-section-heading">Mirá cómo se ve tu menú</h2>
         <p className="menu-section-copy">
